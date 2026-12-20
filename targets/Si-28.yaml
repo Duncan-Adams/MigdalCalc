@@ -4,10 +4,10 @@ Z : 14
 abundance : 0.922
 
 methods: 
- - ["ibe", "data/Si/migdal/ibe.dat"]
- - ["mermin", "data/Si/migdal/si_mermin.dat"]
- - ["gpaw_noLFE", "data/Si/migdal/si_gpaw_noLFE.dat"]
- - ["gpaw_withLFE", "data/Si/migdal/si_gpaw_withLFE.dat"]
+ - ibe: ["dipole", "data/Si/migdal/ibe.dat"]
+ - mermin: ["dipole", "data/Si/migdal/si_mermin.dat"]
+ - gpaw_noLFE: ["dipole", "data/Si/migdal/si_gpaw_noLFE.dat"]
+ - gpaw_withLFE: ["dipole", "data/Si/migdal/si_gpaw_withLFE.dat"]
  
 
 nuclear_datasets:

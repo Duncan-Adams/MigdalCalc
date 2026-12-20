@@ -118,13 +118,16 @@ E_R_data = list(zip(*sarkis_2022_data))[0]
 qf_data = list(zip(*sarkis_2022_data))[1]
 quenching_sarkis_2022 = interp.interp1d(E_R_data, qf_data,  bounds_error=False, fill_value=0, kind='linear')
 
+
+@np.vectorize
 def Y_Si_sarkis(ER):
     E_keV = ER*1e-3
     if(E_keV > quenching_sarkis_si.x[-1]):
         return Lindhard_Factor(ER, 14, 28)
     
     return quenching_sarkis_si(E_keV)
-
+    
+@np.vectorize
 def Y_Si_CDMS(ER):
     E_keV = ER*1e-3
     if(E_keV > quenching_cmds_fit.x[-1]):
@@ -132,6 +135,7 @@ def Y_Si_CDMS(ER):
         
     return quenching_cdms_fit(E_keV)
 
+@np.vectorize
 def Y_Si_sarkis2022(ER):
     E_keV = ER*1e-3
     if(E_keV > quenching_sarkis_2022.x[-1]):

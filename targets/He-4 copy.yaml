@@ -1,0 +1,13 @@
+A : 4
+Z : 2
+
+abundance : 0.999998
+
+methods: 
+ - cox: ["cox", "He"]
+
+
+use_endf_format : yes
+nuclear_datasets:
+ - endfBVIII : ["data/H/nuclear/He4.endf.txt"]
+

@@ -1,0 +1,13 @@
+A : 1
+Z : 1
+
+abundance : 0.999855
+
+methods: 
+- hydrogen-analytic : ["hydrogen-analytic"]
+
+
+use_endf_format : yes
+nuclear_datasets:
+ - endfBVIII : ["data/H/nuclear/H1.endf.txt"]
+

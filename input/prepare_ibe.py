@@ -45,7 +45,8 @@ def prepare_ibe(ibe_datafile, n_shells, energies):
             prob_final.append(prob)
         
     return deltaE_final, prob_final
-    
+   
+
 ################################################################################
 # Xenon Binding Energies
 ################################################################################
@@ -84,6 +85,20 @@ Xe_dE, Xe_p = prepare_ibe('./ibe/Xe.dat', n_shells = 11, energies=Xe_Energies)
 Si_dE, Si_p = prepare_ibe('./ibe/Si.dat', n_shells = 3, energies=Si_Energies)
 Ar_dE, Ar_p = prepare_ibe('./ibe/Ar.dat', n_shells = 5, energies=Ar_Energies)
 
+
+
 np.savetxt('../targets/data/Xe/migdal/ibe.dat', list(zip(Xe_dE, Xe_p)), fmt='%.5e', delimiter=',')
 np.savetxt('../targets/data/Si/migdal/ibe.dat', list(zip(Si_dE, Si_p)), fmt='%.5e', delimiter=',')
 np.savetxt('../targets/data/Ar/migdal/ibe.dat', list(zip(Ar_dE, Ar_p)), fmt='%.5e', delimiter=',')
+
+
+#do just n=4 now:
+Xe_dE_5, Xe_p_5 = prepare_ibe('./ibe/Xe_n5.dat', n_shells = 2, energies=Xe_Energies)
+np.savetxt('../targets/data/Xe/migdal/ibe_5.dat', list(zip(Xe_dE_5, Xe_p_5)), fmt='%.5e', delimiter=',')
+
+Xe_dE_4, Xe_p_4 = prepare_ibe('./ibe/Xe_n4.dat', n_shells = 3, energies=Xe_Energies)
+np.savetxt('../targets/data/Xe/migdal/ibe_4.dat', list(zip(Xe_dE_4, Xe_p_4)), fmt='%.5e', delimiter=',')
+
+Xe_dE_3, Xe_p_3 = prepare_ibe('./ibe/Xe_n3.dat', n_shells = 3, energies=Xe_Energies)
+np.savetxt('../targets/data/Xe/migdal/ibe_3.dat', list(zip(Xe_dE_3, Xe_p_3)), fmt='%.5e', delimiter=',')
+
